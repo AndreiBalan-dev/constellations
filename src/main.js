@@ -1726,6 +1726,7 @@ const cam = {
   fov: null,
   fovNow: 55,
   hold: null,
+  frame: null,
 };
 const flight = { yaw: 0, pitch: 0, vel: new THREE.Vector3(), lookX: 0, lookY: 0, wheel: 0, speed: 0 };
 
@@ -1736,8 +1737,8 @@ function framing(con) {
   const H = u.uH.value;
   const W = H * con.aspect;
   const D = H * VANTAGE;
-  const topN = 0.86;
-  const botN = aspect < 1 ? 0.04 : -0.22;
+  const topN = aspect < 1 ? 0.84 : 0.86;
+  const botN = aspect < 1 ? -0.16 : -0.22;
   const hv = Math.max((2 * H) / (topN - botN), W / (0.86 * aspect));
   const s = topN * hv - H;
   return {
@@ -1798,7 +1799,9 @@ function enterFree() {
   cam.mode = 'free';
   cam.fov = null;
   cam.hold = null;
+  cam.frame = null;
   root.classList.add('flying');
+  root.classList.remove('holding');
 }
 
 let autopilot = null;
@@ -1808,6 +1811,8 @@ function fly(points, looks, dur, { interruptible = true, fovTo = null, onStep = 
   const fov0 = cam.fovNow;
   cam.mode = 'cinema';
   cam.hold = null;
+  cam.frame = null;
+  root.classList.remove('holding');
   const tw = tween(dur, (e, p) => {
     P.getPointAt(e, cam.pos);
     L.getPointAt(e, cam.look);
@@ -2104,6 +2109,7 @@ async function align(con) {
   cam.pos.copy(V);
   u.uFlatten.value = 1;
   cam.fov = null;
+  cam.frame = con;
 }
 
 async function drawLines(con) {
@@ -2132,6 +2138,8 @@ async function drawLines(con) {
 function hold(con) {
   cam.mode = 'hold';
   cam.hold = con;
+  cam.frame = null;
+  root.classList.add('holding');
   vantage(con, cam.pos);
   showName(con);
 }
@@ -2146,6 +2154,7 @@ async function discover(con) {
   if (busy || con.found || !started) return;
   busy = true;
   con.found = true;
+  root.classList.add('holding');
   buzz(18);
   cancelAutopilot(true);
   hideAction();
@@ -2586,8 +2595,14 @@ function updateCamera(dt) {
     lookQuat(cam.pos, f.look, cam.quat);
     cam.fovNow = f.fov;
   } else {
+    if (cam.frame) {
+      const f = framing(cam.frame);
+      cam.look.copy(f.look);
+      cam.fovNow = f.fov;
+    } else {
+      cam.fovNow = cam.fov ?? baseFov();
+    }
     lookQuat(cam.pos, cam.look, cam.quat);
-    cam.fovNow = cam.fov ?? baseFov();
   }
   flight.speed = cam.mode === 'free' ? flight.vel.length() : 0;
 

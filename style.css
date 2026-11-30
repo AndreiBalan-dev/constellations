@@ -472,6 +472,8 @@ button:focus-visible {
 
 /* phones: keep words and buttons clear of the stick */
 .touch .action { bottom: calc(var(--safe-b) + 172px); }
+.touch.holding .stick:not(.active) { opacity: 0; }
+.touch.holding .action { bottom: calc(var(--safe-b) + 34px); }
 .touch .hint { bottom: calc(var(--safe-b) + 236px); }
 .touch .closing { bottom: calc(var(--safe-b) + 250px); }
 
