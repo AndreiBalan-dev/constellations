@@ -1,0 +1,14 @@
+{
+  "name": "constellations",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A galaxy that builds itself, and two constellations to find in it.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=app.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}

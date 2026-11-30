@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Constellations</title>
+  <meta name="description" content="There's something up there for you.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#02030a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Constellations">
+  <meta property="og:description" content="There's something up there for you.">
+  <meta property="og:image" content="https://andreibalan-dev.github.io/constellations/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302030a'/%3E%3Cpath d='M32 10 L35 29 L54 32 L35 35 L32 54 L29 35 L10 32 L29 29 Z' fill='%23ffe6d6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&text=Alexandris&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="app.js">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="intro" id="intro">
+      <button class="begin" id="begin" type="button" aria-describedby="intro-line">
+        <span class="begin-star" aria-hidden="true"></span>
+      </button>
+      <div class="intro-text">
+        <p class="intro-line" id="intro-line">Tap the star</p>
+        <p class="intro-sound">Best with sound on</p>
+      </div>
+      <p class="credit">Made by Andrei Balan</p>
+    </div>
+
+    <p class="secrets" id="secrets" aria-live="polite"></p>
+    <p class="toast" id="toast" role="status"></p>
+    <p class="hint" id="hint" aria-live="polite"></p>
+
+    <div class="plate" id="plate" aria-live="polite">
+      <h1 class="name" id="name"></h1>
+      <p class="note" id="note"></p>
+    </div>
+
+    <p class="closing" id="closing" aria-live="polite"></p>
+
+    <button class="target" id="target" type="button" aria-label="The brightest star"></button>
+    <div class="arrow" id="arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stick" id="stick" aria-hidden="true"><div class="stick-knob" id="knob"></div></div>
+    <button class="action" id="action" type="button"></button>
+
+    <button class="sound" id="sound" type="button" aria-label="Sound" aria-pressed="true">
+      <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+
+    <p class="no-gl" id="no-gl">This page draws its stars with WebGL. Open it in a recent Chrome, Safari or Firefox to see them.</p>
+  </main>
+
+  <noscript><p class="no-gl" style="display:block">This page draws its stars with JavaScript. Turn it on to see them.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
